@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--enable-unsafe-swiftshader'])
+ page=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+ page.on('console',lambda m: print(m.text[:500]) if m.type=='error' else None)
+ page.on('pageerror',lambda m:print(m))
+ page.add_init_script('''window.log=[];const fn=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){log.push([Math.round(1000*args[0]),this.buffer.duration]);return fn.apply(this,args)}''')
+ page.goto('http://localhost:3000/pulse/')
+ page.wait_for_selector('#foot:enabled',timeout=10000)
+ page.wait_for_timeout(350);page.screenshot(path='ui.png')
+ page.tap('#foot');page.wait_for_timeout(170);page.tap('#hand');page.tap('#hand')
+ page.wait_for_timeout(1200)
+ page.locator('#pace').press('End');page.wait_for_timeout(800)
+ page.tap('#foot');page.wait_for_timeout(700)
+ print(page.evaluate('[log,document.querySelector("#speed").value,document.querySelector("#state").textContent]'))
+ page.tap('#hand')
+ page.screenshot(path='hit.png')
+ b.close()
