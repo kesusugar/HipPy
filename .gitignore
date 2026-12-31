@@ -22,3 +22,19 @@ engine.so
 half.so
 bilateral.npz
 /web/public/save/HipPy.mp4
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+.venv/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.tfstate*
+.npmrc

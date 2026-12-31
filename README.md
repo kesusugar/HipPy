@@ -1,6 +1,6 @@
 # HipPy Rhythm 30
 
-[ブラウザで遊ぶ](https://hippy-rhythm-30.kesdemon.chatgpt.site/) · [FEM解析の手順と精度](FEM.md) · [リズムゲームの判定](web/rhythm/README.md) · [初期の軽量モデル](MOTION.md)
+[ブラウザで遊ぶ](https://hippy-avf.pages.dev/) · [セキュリティ](SECURITY.md) · [FEM解析の手順と精度](FEM.md) · [リズムゲームの判定](web/rhythm/README.md) · [初期の軽量モデル](MOTION.md)
 
 成人アバターの臀部から太ももにかけて、軟部組織が変形する様子を色で示す30秒のリズムゲームです。足で自動動作を開始し、目標に合わせてペースを上げます。ピンクの輪と白い輪が重なる瞬間に、左右の手を同じ側の輪へスワイプしてください。片手・両手のどちらでも遊べます。
 
@@ -20,10 +20,9 @@ python -m http.server 3000 --directory docs
 
 ```sh
 cd web
-npm ci
+npm ci --ignore-scripts
 node rhythm/ranks.test.mjs
-cp rhythm/index.html ../docs/
-node_modules/.bin/esbuild rhythm/main.js --bundle --minify --outfile=../docs/main.js
+node rhythm/package.mjs
 ```
 
 ## 解析からの再構築
@@ -39,7 +38,7 @@ python -m unittest
 python thigh.py 1
 python bilateral.py
 cd web
-npm ci
+npm ci --ignore-scripts
 sh pulse/build.sh
 sh rhythm/build.sh
 cp public/rhythm/* ../docs/

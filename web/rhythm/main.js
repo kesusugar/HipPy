@@ -31,7 +31,7 @@ void main(){
  gl_FragColor=vec4((h*(.58+.49*light)+vec3(.26,.39,.43)*line*.65+vec3(.21,.39,.46)*pow(1.-N.z,3.))*ao,1.);
 }`
 async function load(url){
- const res=await fetch(url)
+ const res=await fetch(url,{mode:'same-origin',credentials:'omit',redirect:'error'})
  if(!res.ok)throw Error(url)
  return url.endsWith('.bin')?new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():res.arrayBuffer()
 }
@@ -194,7 +194,9 @@ async function start(){
   const row=document.createElement('div')
   row.dataset.rank=rank.letter
   row.style.setProperty('--ink',rank.color)
-  row.innerHTML='<b>'+rank.letter+'　'+rank.title+'</b><br>'+rank.rule
+  const label=document.createElement('b')
+  label.textContent=rank.letter+'　'+rank.title
+  row.append(label,document.createElement('br'),rank.rule)
   $('rules').append(row)
  }
  let result=false

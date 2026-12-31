@@ -5,7 +5,6 @@ from scipy.sparse import csr_matrix
 from scipy.spatial.transform import Rotation
 from scipy.integrate import cumulative_trapezoid
 from skimage.measure import marching_cubes
-from PIL import Image
 from pathlib import Path
 from thigh import volume,shape
 import moderngl as gl
@@ -96,6 +95,7 @@ void main(){
 vbo=ctx.buffer(reserve=len(p)*40)
 vao=ctx.vertex_array(prog,[(vbo,'3f 3f 3f 1f','pos','ref','normal','disp')],ctx.buffer(f.tobytes()))
 def frame(u,az=52,travel=0.,attachments=(0,1)):
+    from PIL import Image
     ang=np.radians(az)
     camera=Rotation.from_euler('x',7,degrees=True).as_matrix()@np.array([[np.cos(ang),0,np.sin(ang)],[0,1,0],[np.sin(ang),0,-np.cos(ang)]])
     displacement=skin@u

@@ -26,7 +26,7 @@ for row in data[1:]:
 Ubuntu系Linux、g++、Python 3.12で検証。動画の再描画にEGL、FFmpeg（libx264）、Noto Sans CJK Bold が必要です。展開先で以下を実行します。生成先の同名ファイルは上書きされます。
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-video.txt
 export OPENBLAS_NUM_THREADS=1
 g++ -O3 -shared -fPIC solid.cpp -o engine.so
 python analyze.py
